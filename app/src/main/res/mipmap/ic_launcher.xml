@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Запасная иконка для Android 7.0-7.1 (API 24-25): адаптивные иконки
+    (mipmap-anydpi-v26) там не поддерживаются, и без этого файла система
+    не может найти @mipmap/ic_launcher.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#7C5CFC"
+        android:pathData="M22,4 L86,4 C96,4 104,12 104,22 L104,86 C104,96 96,104 86,104 L22,104 C12,104 4,96 4,86 L4,22 C4,12 12,4 22,4 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,32 L74,32 C77.3,32 80,34.7 80,38 L80,70 C80,73.3 77.3,76 74,76 L34,76 C30.7,76 28,73.3 28,70 L28,38 C28,34.7 30.7,32 34,32 Z" />
+    <path
+        android:fillColor="#7C5CFC"
+        android:pathData="M41,41 A5,5 0 1,1 41,51 A5,5 0 1,1 41,41" />
+    <path
+        android:fillColor="#7C5CFC"
+        android:pathData="M54,49 A5,5 0 1,1 54,59 A5,5 0 1,1 54,49" />
+    <path
+        android:fillColor="#7C5CFC"
+        android:pathData="M67,57 A5,5 0 1,1 67,67 A5,5 0 1,1 67,57" />
+</vector>

@@ -1,0 +1,24 @@
+# Gradle
+.gradle/
+build/
+app/build/
+captures/
+.cxx/
+.externalNativeBuild/
+
+# Android Studio / IntelliJ
+*.iml
+.idea/
+local.properties
+.kotlin/
+
+# Сборочные артефакты
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# ОС
+.DS_Store
+Thumbs.db

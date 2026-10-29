@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Настолки</string>
+
+    <!-- Нижняя навигация -->
+    <string name="tab_games">Игры</string>
+    <string name="tab_matches">Партии</string>
+    <string name="tab_stats">Статистика</string>
+    <string name="tab_settings">Настройки</string>
+
+    <!-- Экран «Игры» -->
+    <string name="greeting">Добрый день!</string>
+    <string name="screen_title_games">Мои настолки</string>
+    <string name="profile">Профиль</string>
+    <string name="label_games">Игр</string>
+    <string name="label_matches">Партий</string>
+    <string name="label_wins">Побед</string>
+    <string name="add_game">Добавить игру</string>
+    <string name="empty_games_title">Пока нет ни одной игры</string>
+    <string name="empty_games_subtitle">Добавьте первую настольную игру,\nчтобы начать вести статистику</string>
+    <string name="players_range_format">%1$d–%2$d игроков</string>
+    <string name="win_rate_format">%1$d%% побед</string>
+    <string name="error_load_failed">Не удалось загрузить данные</string>
+    <string name="screen_not_ready">Этот экран появится в следующем обновлении</string>
+
+    <plurals name="matches_count">
+        <item quantity="one">%d партия</item>
+        <item quantity="few">%d партии</item>
+        <item quantity="many">%d партий</item>
+        <item quantity="other">%d партии</item>
+    </plurals>
+
+    <!-- Форма игры (экран 2 из ТЗ) -->
+    <string name="title_new_game">Новая игра</string>
+    <string name="title_edit_game">Редактирование</string>
+    <string name="action_back">Назад</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="field_game_name">Название игры</string>
+    <string name="field_genre">Жанр</string>
+    <string name="field_difficulty">Сложность</string>
+    <string name="field_min_players">Игроков от</string>
+    <string name="field_max_players">до</string>
+    <string name="field_duration">Длительность партии, мин</string>
+    <string name="field_description">Описание</string>
+    <string name="game_saved">Игра сохранена</string>
+    <string name="error_required">Заполните это поле</string>
+    <string name="error_not_a_number">Введите целое число</string>
+    <string name="error_out_of_range">Значение вне допустимого диапазона</string>
+    <string name="error_min_greater_than_max">Максимум меньше минимума</string>
+    <string name="error_form_invalid">Проверьте выделенные поля</string>
+    <string name="error_save_failed">Не удалось сохранить. Попробуйте ещё раз</string>
+    <string name="error_genre_required">Выберите жанр</string>
+    <string name="error_difficulty_required">Выберите сложность</string>
+
+    <!-- Жанры и сложность: значения совпадают с тем, что хранится в базе -->
+    <string name="genre_strategy">Стратегия</string>
+    <string name="genre_coop">Кооператив</string>
+    <string name="genre_family">Семейная</string>
+    <string name="genre_cards">Карточная</string>
+    <string name="genre_roleplay">Ролевая</string>
+    <string name="genre_abstract">Абстрактная</string>
+    <string name="genre_detective">Детектив</string>
+    <string name="difficulty_easy">Легкая</string>
+    <string name="difficulty_medium">Средняя</string>
+    <string name="difficulty_hard">Сложная</string>
+    <string name="difficulty_expert">Эксперт</string>
+
+    <!-- Заглушка нереализованных вкладок -->
+    <string name="screen_in_development">Экран находится в разработке.\nПоявится в одном из следующих обновлений.</string>
+</resources>

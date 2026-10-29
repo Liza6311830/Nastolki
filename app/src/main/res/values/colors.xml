@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#FDF6EE</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="primary">#7C5CFC</color>
+    <color name="primary_dark">#5E3FE0</color>
+
+    <color name="text_primary">#2A2438</color>
+    <color name="text_secondary">#8A8296</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <color name="chip_purple">#7C5CFC</color>
+    <color name="chip_orange">#F5A25D</color>
+    <color name="chip_teal">#3FB88E</color>
+
+    <color name="win">#3FB88E</color>
+    <color name="loss">#E5735C</color>
+
+    <color name="divider">#ECE6F5</color>
+</resources>

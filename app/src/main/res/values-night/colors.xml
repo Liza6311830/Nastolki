@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Тёмная схема. Названия совпадают со светлой, поэтому разметку менять
+     не нужно: система сама подставляет нужный файл. -->
+<resources>
+    <color name="background">#141218</color>
+    <color name="surface">#1E1B24</color>
+    <color name="primary">#A995FF</color>
+    <color name="primary_dark">#7C5CFC</color>
+
+    <color name="text_primary">#F3F0F7</color>
+    <color name="text_secondary">#A29AAE</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <color name="chip_purple">#7C5CFC</color>
+    <color name="chip_orange">#D98846</color>
+    <color name="chip_teal">#2F9C77</color>
+
+    <color name="win">#3FB88E</color>
+    <color name="loss">#E5735C</color>
+
+    <color name="divider">#312B3B</color>
+</resources>
