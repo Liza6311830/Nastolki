@@ -53,6 +53,26 @@
     <string name="error_genre_required">Выберите жанр</string>
     <string name="error_difficulty_required">Выберите сложность</string>
 
+    <!-- Карточка игры (экран 3 из ТЗ) -->
+    <string name="action_edit">Редактировать</string>
+    <string name="action_delete">Удалить</string>
+    <string name="duration_format">%1$d мин</string>
+    <string name="section_stats">Статистика</string>
+    <string name="label_matches_played">Сыграно</string>
+    <string name="label_losses">Поражений</string>
+    <string name="label_win_rate">Процент побед</string>
+    <string name="label_best_score">Лучший результат</string>
+    <string name="section_history">История партий</string>
+    <string name="match_date_and_duration_format">%1$s \u2022 %2$d мин</string>
+    <string name="empty_history">Партии ещё не добавлены</string>
+    <string name="confirm_delete_title">Удалить игру?</string>
+    <string name="confirm_delete_message">Игра и вся её история партий будут удалены безвозвратно.</string>
+    <string name="game_deleted">Игра удалена</string>
+    <string name="result_win">Победа</string>
+    <string name="result_loss">Поражение</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="no_value">—</string>
+
     <!-- Жанры и сложность: значения совпадают с тем, что хранится в базе -->
     <string name="genre_strategy">Стратегия</string>
     <string name="genre_coop">Кооператив</string>

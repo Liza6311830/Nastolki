@@ -7,6 +7,8 @@ import com.example.nastolki.database.DatabaseSeeder
 import com.example.nastolki.models.CollectionSummary
 import com.example.nastolki.models.Game
 import com.example.nastolki.models.GameListItem
+import com.example.nastolki.models.GameStats
+import com.example.nastolki.models.Match
 import com.example.nastolki.models.Player
 
 /**
@@ -69,6 +71,24 @@ class GameRepository(private val db: AppDatabase) {
     }
 
     suspend fun deleteGame(game: Game) = gameDao.delete(game)
+
+    // ---- Карточка игры --------------------------------------------------
+
+    fun observeStatsForGame(gameId: Long, currentUserId: Long): LiveData<GameStats> =
+        matchDao.observeStatsForGame(gameId, currentUserId)
+
+    fun observeMatchesForGame(gameId: Long): LiveData<List<Match>> =
+        matchDao.observeMatchesForGame(gameId)
+
+    /** Подпись участников партии: «Ярослав (124), Аня (98)». */
+    suspend fun getPlayersSummary(matchId: Long): String =
+        playerDao.getScoreLinesForMatch(matchId).joinToString(", ")
+
+    /** null, если победитель в партии не отмечен или игрок в ней не участвовал. */
+    suspend fun didPlayerWin(matchId: Long, playerId: Long): Boolean? =
+        matchDao.getPlayersForMatch(matchId)
+            .firstOrNull { it.playerId == playerId }
+            ?.isWinner
 
     companion object {
         /** Id, который используется, пока владелец приложения неизвестен. */

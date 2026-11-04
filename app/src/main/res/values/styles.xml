@@ -23,4 +23,31 @@
         <item name="android:textSize">12sp</item>
         <item name="android:alpha">0.9</item>
     </style>
+
+    <!-- Карточка показателя на экране игры -->
+    <style name="StatCard">
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/bg_stat_card</item>
+        <item name="android:padding">14dp</item>
+    </style>
+
+    <style name="StatCardLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="StatCardValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="StatCardValueAccent" parent="StatCardValue">
+        <item name="android:textColor">@color/primary</item>
+    </style>
 </resources>

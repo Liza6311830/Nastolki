@@ -35,4 +35,19 @@ interface PlayerDao {
 
     @Query("SELECT id FROM players WHERE isCurrentUser = 1 LIMIT 1")
     suspend fun getCurrentUserId(): Long?
+
+    /**
+     * Готовые строки «Имя (очки)» для одной партии: победитель первым,
+     * остальные по убыванию очков. Из них собирается подпись в истории партий.
+     */
+    @Query(
+        """
+        SELECT p.name || ' (' || cr.score || ')'
+        FROM match_player_cross_ref cr
+        JOIN players p ON p.id = cr.playerId
+        WHERE cr.matchId = :matchId
+        ORDER BY cr.isWinner DESC, cr.score DESC
+        """
+    )
+    suspend fun getScoreLinesForMatch(matchId: Long): List<String>
 }

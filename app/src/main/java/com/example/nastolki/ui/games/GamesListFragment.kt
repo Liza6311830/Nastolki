@@ -76,18 +76,22 @@ class GamesListFragment : Fragment() {
     }
 
     private fun openGameDetail(game: GameListItem) {
-        // Детальный просмотр появится на неделе 7, пока открываем правку.
-        openGameEditor(game.id)
+        openScreen(GameDetailFragment.newInstance(game.id))
     }
 
     /** [gameId] == 0 — создание новой игры. */
     private fun openGameEditor(gameId: Long) {
+        openScreen(GameEditFragment.newInstance(gameId))
+    }
+
+    /** Переход внутри вкладки: с анимацией и с возвратом по кнопке «Назад». */
+    private fun openScreen(fragment: Fragment) {
         parentFragmentManager.beginTransaction()
             .setCustomAnimations(
                 R.anim.slide_in_right, R.anim.fade_out,
                 R.anim.fade_in, R.anim.slide_out_right
             )
-            .replace(R.id.fragmentContainer, GameEditFragment.newInstance(gameId))
+            .replace(R.id.fragmentContainer, fragment)
             .addToBackStack(null)
             .commit()
     }
