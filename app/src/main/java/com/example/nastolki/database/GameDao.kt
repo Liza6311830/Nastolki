@@ -37,7 +37,15 @@ interface GameDao {
     // ---- Список игр с агрегатами ---------------------------------------
 
     /**
-     * Игры вместе с числом партий и числом побед владельца приложения.
+     * Игры вместе с числом партий и числом побед владельца приложения,
+     * с поиском, двумя фильтрами и выбором сортировки.
+     *
+     * Пустая строка в параметре означает «фильтр не применён», поэтому все
+     * комбинации работают одним запросом и вместе друг с другом.
+     *
+     * Поиск идёт по [com.example.nastolki.models.Game.nameLower]: SQLite
+     * приводит регистр только для латиницы, а строку поиска приложение
+     * переводит в нижний регистр средствами Kotlin.
      *
      * Партии считаются через `COUNT(DISTINCT m.id)`: из-за второго JOIN
      * на промежуточную таблицу одна партия даёт столько строк, сколько в ней
@@ -54,11 +62,24 @@ interface GameDao {
         FROM games g
         LEFT JOIN matches m ON m.gameId = g.id
         LEFT JOIN match_player_cross_ref cr ON cr.matchId = m.id
+        WHERE (:query = '' OR g.nameLower LIKE '%' || :query || '%')
+          AND (:genreFilter = '' OR g.genre = :genreFilter)
+          AND (:difficultyFilter = '' OR g.difficulty = :difficultyFilter)
         GROUP BY g.id
-        ORDER BY g.name ASC
+        ORDER BY
+          CASE WHEN :sortColumn = 'name' THEN g.name END ASC,
+          CASE WHEN :sortColumn = 'recent' THEN g.createdAt END DESC,
+          CASE WHEN :sortColumn = 'matches' THEN matchesCount END DESC,
+          g.name ASC
         """
     )
-    fun observeGameList(currentUserId: Long): LiveData<List<GameListItem>>
+    fun observeGameList(
+        query: String,
+        genreFilter: String,
+        difficultyFilter: String,
+        sortColumn: String,
+        currentUserId: Long
+    ): LiveData<List<GameListItem>>
 
     /** Сводка по всей коллекции: игр, партий, побед. */
     @Query(

@@ -45,8 +45,24 @@ class GameRepository(private val db: AppDatabase) {
 
     // ---- Игры -----------------------------------------------------------
 
-    fun observeGameList(currentUserId: Long): LiveData<List<GameListItem>> =
-        gameDao.observeGameList(currentUserId)
+    /**
+     * Список игр с поиском, фильтрами и сортировкой. Строка поиска
+     * приводится к нижнему регистру здесь — запрос сравнивает её с
+     * нормализованным названием игры.
+     */
+    fun observeGameList(
+        query: String,
+        genreFilter: String,
+        difficultyFilter: String,
+        sortColumn: String,
+        currentUserId: Long
+    ): LiveData<List<GameListItem>> = gameDao.observeGameList(
+        query = query.trim().lowercase(),
+        genreFilter = genreFilter,
+        difficultyFilter = difficultyFilter,
+        sortColumn = sortColumn,
+        currentUserId = currentUserId
+    )
 
     fun observeSummary(currentUserId: Long): LiveData<CollectionSummary> =
         gameDao.observeSummary(currentUserId)

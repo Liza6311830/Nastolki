@@ -30,6 +30,23 @@
         <item quantity="other">%d партии</item>
     </plurals>
 
+    <!-- Поиск, фильтры и сортировка -->
+    <string name="search_hint">Поиск настольных игр…</string>
+    <string name="filters_title">Фильтры и сортировка</string>
+    <string name="filters_sort">Сортировка</string>
+    <string name="sort_by_name">По названию</string>
+    <string name="sort_by_recent">Сначала новые</string>
+    <string name="sort_by_matches">По числу партий</string>
+    <string name="filter_all">Все</string>
+    <string name="action_reset">Сбросить</string>
+    <string name="action_apply">Применить</string>
+    <string name="active_filter_search">Поиск: «%1$s»</string>
+    <string name="active_filter_genre">Жанр: %1$s</string>
+    <string name="active_filter_difficulty">Сложность: %1$s</string>
+    <string name="active_filters_separator"> · </string>
+    <string name="empty_search_title">Ничего не найдено</string>
+    <string name="empty_search_subtitle">Измените запрос или сбросьте фильтры</string>
+
     <!-- Форма игры (экран 2 из ТЗ) -->
     <string name="title_new_game">Новая игра</string>
     <string name="title_edit_game">Редактирование</string>
