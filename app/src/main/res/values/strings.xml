@@ -90,6 +90,57 @@
     <string name="percent_format">%1$d%%</string>
     <string name="no_value">—</string>
 
+    <!-- Экран «Партии» и форма партии -->
+    <string name="screen_title_matches">Партии</string>
+    <string name="add_match">Записать партию</string>
+    <string name="title_new_match">Новая партия</string>
+    <string name="title_edit_match">Партия</string>
+    <string name="field_game">Игра</string>
+    <string name="field_date">Дата партии</string>
+    <string name="field_match_duration">Длительность, мин</string>
+    <string name="field_participants">Участники</string>
+    <string name="field_notes">Заметка</string>
+    <string name="score_hint">Очки</string>
+    <string name="action_add_participant">Добавить участника</string>
+    <string name="action_add">Добавить</string>
+    <string name="action_remove">Убрать</string>
+    <string name="no_winner">Без победителя (кооператив или ничья)</string>
+    <string name="new_player">Новый игрок…</string>
+    <string name="player_name">Имя игрока</string>
+    <string name="select_participant">Кто играл</string>
+    <string name="match_saved">Партия сохранена</string>
+    <string name="match_deleted">Партия удалена</string>
+    <string name="confirm_delete_match_title">Удалить партию?</string>
+    <string name="confirm_delete_match_message">Результат партии будет удалён безвозвратно.</string>
+    <string name="match_winner_format">Победа: %1$s</string>
+    <string name="match_no_winner">Без победителя</string>
+    <string name="empty_matches_title">Партий пока нет</string>
+    <string name="empty_matches_subtitle">Запишите первую партию,\nчтобы появилась статистика</string>
+    <string name="error_no_games">Сначала добавьте игру в коллекцию</string>
+    <string name="error_game_required">Выберите игру</string>
+    <string name="error_too_few_participants">Добавьте хотя бы двух участников</string>
+    <string name="error_scores_invalid">Проверьте очки участников</string>
+    <string name="error_player_name_required">Введите имя игрока</string>
+
+    <plurals name="participants_count">
+        <item quantity="one">%d участник</item>
+        <item quantity="few">%d участника</item>
+        <item quantity="many">%d участников</item>
+        <item quantity="other">%d участника</item>
+    </plurals>
+
+    <!-- Экран «Статистика» (экран 4 из ТЗ) -->
+    <string name="screen_title_stats">Статистика</string>
+    <string name="label_total_matches">Всего партий</string>
+    <string name="label_total_wins">Моих побед</string>
+    <string name="label_avg_duration">Средняя партия</string>
+    <string name="label_favorite_game">Любимая игра</string>
+    <string name="chart_results_title">Мои результаты</string>
+    <string name="chart_games_title">Партии по играм</string>
+    <string name="minutes_format">%1$d мин</string>
+    <string name="empty_stats_title">Статистики пока нет</string>
+    <string name="empty_stats_subtitle">Запишите первую партию — и здесь\nпоявятся диаграммы и показатели</string>
+
     <!-- Жанры и сложность: значения совпадают с тем, что хранится в базе -->
     <string name="genre_strategy">Стратегия</string>
     <string name="genre_coop">Кооператив</string>

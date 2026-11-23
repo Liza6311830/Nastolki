@@ -87,9 +87,24 @@ JOIN games g ON g.id = m.gameId
 ORDER BY m.dateMillis DESC
 """
 
+Q_PARTICIPANTS = """
+SELECT cr.playerId AS playerId, p.name AS playerName,
+       cr.score AS score, cr.isWinner AS isWinner
+FROM match_player_cross_ref cr
+JOIN players p ON p.id = cr.playerId
+WHERE cr.matchId = :matchId
+ORDER BY cr.isWinner DESC, cr.score DESC
+"""
+
 Q_PERSONAL_RESULTS = """
-SELECT COALESCE(SUM(CASE WHEN cr.isWinner = 1 THEN 1 ELSE 0 END), 0) AS wins,
-       COALESCE(SUM(CASE WHEN cr.isWinner = 0 THEN 1 ELSE 0 END), 0) AS losses
+SELECT
+  COALESCE(SUM(CASE WHEN cr.isWinner = 1 THEN 1 ELSE 0 END), 0) AS wins,
+  COALESCE(SUM(CASE WHEN cr.isWinner = 0 AND EXISTS (
+      SELECT 1 FROM match_player_cross_ref w
+        WHERE w.matchId = cr.matchId AND w.isWinner = 1) THEN 1 ELSE 0 END), 0) AS losses,
+  COALESCE(SUM(CASE WHEN NOT EXISTS (
+      SELECT 1 FROM match_player_cross_ref w
+        WHERE w.matchId = cr.matchId AND w.isWinner = 1) THEN 1 ELSE 0 END), 0) AS withoutWinner
 FROM match_player_cross_ref cr
 WHERE cr.playerId = :currentUserId
 """
@@ -310,9 +325,16 @@ def main():
     check("у кооперативной партии победитель пустой", coop["winnerName"] is None)
     check("у обычной партии победитель определён", matches[0]["winnerName"] == "Ярослав")
 
+    participants = db.execute(Q_PARTICIPANTS, {"matchId": 1}).fetchall()
+    check("участники партии: победитель первым, затем по убыванию очков",
+          [(r["playerName"], r["score"], r["isWinner"]) for r in participants]
+          == [("Ярослав", 124, 1), ("Аня", 98, 0), ("Миша", 76, 0)],
+          f"получено {[tuple(r) for r in participants]}")
+
     personal = db.execute(Q_PERSONAL_RESULTS, {"currentUserId": OWNER}).fetchone()
-    check("личные результаты: 2 победы, 2 поражения",
-          (personal["wins"], personal["losses"]) == (2, 2), f"получено {tuple(personal)}")
+    check("личные результаты: 2 победы, 1 поражение, 1 партия без победителя",
+          (personal["wins"], personal["losses"], personal["withoutWinner"]) == (2, 1, 1),
+          f"получено {tuple(personal)}")
     per_game = db.execute(Q_MATCHES_PER_GAME, {"limit": 5}).fetchall()
     check("партии по играм для диаграммы",
           [(r["label"], r["value"]) for r in per_game] == [("Каркассон", 3), ("Первая помощь", 1)])

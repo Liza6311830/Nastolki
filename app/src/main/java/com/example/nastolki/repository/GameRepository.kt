@@ -9,7 +9,11 @@ import com.example.nastolki.models.Game
 import com.example.nastolki.models.GameListItem
 import com.example.nastolki.models.GameStats
 import com.example.nastolki.models.Match
+import com.example.nastolki.models.MatchListItem
+import com.example.nastolki.models.MatchParticipantRow
+import com.example.nastolki.models.MatchPlayerCrossRef
 import com.example.nastolki.models.Player
+import com.example.nastolki.models.StatsData
 
 /**
  * Единая точка доступа к данным: ViewModel'и работают только с репозиторием и
@@ -42,6 +46,13 @@ class GameRepository(private val db: AppDatabase) {
     suspend fun getCurrentUserId(): Long = playerDao.getCurrentUserId() ?: NO_USER
 
     suspend fun getPlayers(): List<Player> = playerDao.getAllPlayers()
+
+    /** Добавляет нового игрока и возвращает его вместе с присвоенным id. */
+    suspend fun createPlayer(name: String): Player {
+        val trimmed = name.trim()
+        val id = playerDao.insert(Player(name = trimmed))
+        return Player(id = id, name = trimmed)
+    }
 
     // ---- Игры -----------------------------------------------------------
 
@@ -106,7 +117,58 @@ class GameRepository(private val db: AppDatabase) {
             .firstOrNull { it.playerId == playerId }
             ?.isWinner
 
+    // ---- Партии ---------------------------------------------------------
+
+    fun observeMatchList(): LiveData<List<MatchListItem>> = matchDao.observeMatchList()
+
+    fun observeGamesCount(): LiveData<Int> = gameDao.observeGamesCount()
+
+    suspend fun getMatch(matchId: Long): Match? = matchDao.getMatch(matchId)
+
+    suspend fun getParticipants(matchId: Long): List<MatchParticipantRow> =
+        matchDao.getParticipants(matchId)
+
+    suspend fun getAllGames(): List<Game> = gameDao.getAllGames()
+
+    /**
+     * Сохраняет партию вместе со списком участников одной транзакцией: при
+     * правке старый состав сначала удаляется, иначе в промежуточной таблице
+     * остались бы игроки, которых убрали из партии.
+     */
+    suspend fun saveMatch(match: Match, participants: List<MatchPlayerCrossRef>): Long =
+        db.withTransaction {
+            val matchId = if (match.id == 0L) {
+                matchDao.insertMatch(match)
+            } else {
+                matchDao.updateMatch(match)
+                matchDao.clearPlayersForMatch(match.id)
+                match.id
+            }
+            matchDao.insertMatchPlayers(participants.map { it.copy(matchId = matchId) })
+            matchId
+        }
+
+    suspend fun deleteMatch(match: Match) = matchDao.deleteMatch(match)
+
+    // ---- Статистика ------------------------------------------------------
+
+    /**
+     * Собирает данные экрана статистики. Запросы выполняются один раз за
+     * пересчёт, а не по одному на каждый показатель на экране.
+     */
+    suspend fun loadStats(currentUserId: Long): StatsData = StatsData(
+        gamesCount = gameDao.count(),
+        matchesCount = matchDao.count(),
+        results = matchDao.getPersonalResults(currentUserId),
+        averageDurationMinutes = matchDao.getAverageDuration()?.toInt() ?: 0,
+        topGames = matchDao.getMatchesPerGame(TOP_GAMES_LIMIT)
+    )
+
     companion object {
+
+        /** Сколько игр показывать на столбчатой диаграмме. */
+        private const val TOP_GAMES_LIMIT = 5
+
         /** Id, который используется, пока владелец приложения неизвестен. */
         const val NO_USER = -1L
     }

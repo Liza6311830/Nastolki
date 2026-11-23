@@ -7,13 +7,15 @@ import com.example.nastolki.R
 import com.example.nastolki.databinding.ActivityMainBinding
 import com.example.nastolki.ui.common.PlaceholderFragment
 import com.example.nastolki.ui.games.GamesListFragment
+import com.example.nastolki.ui.matches.MatchesListFragment
+import com.example.nastolki.ui.stats.StatsFragment
 
 /**
  * Единственная Activity приложения. Держит нижнюю навигацию и подменяет
  * корневые фрагменты вкладок в [R.id.fragmentContainer].
  *
- * Вкладка «Игры» реализована; «Партии», «Статистика» и «Настройки» пока
- * заглушки — эти экраны появляются на неделях 9–11.
+ * Реализованы вкладки «Игры», «Партии» и «Статистика»; «Настройки» пока
+ * заглушка — этот экран появляется на неделе 11.
  */
 class MainActivity : AppCompatActivity() {
 
@@ -35,8 +37,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun createFragment(itemId: Int): Fragment = when (itemId) {
-        R.id.nav_matches -> PlaceholderFragment.newInstance(getString(R.string.tab_matches))
-        R.id.nav_stats -> PlaceholderFragment.newInstance(getString(R.string.tab_stats))
+        R.id.nav_matches -> MatchesListFragment()
+        R.id.nav_stats -> StatsFragment()
         R.id.nav_settings -> PlaceholderFragment.newInstance(getString(R.string.tab_settings))
         else -> GamesListFragment()
     }

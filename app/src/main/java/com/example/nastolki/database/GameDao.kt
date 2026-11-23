@@ -34,6 +34,18 @@ interface GameDao {
     @Query("SELECT * FROM games ORDER BY name ASC")
     fun observeAllGames(): LiveData<List<Game>>
 
+    /** Наблюдаемое число игр: экран «Партии» подсказывает добавить игру. */
+    @Query("SELECT COUNT(*) FROM games")
+    suspend fun countGames(): Int
+
+
+    @Query("SELECT COUNT(*) FROM games")
+    fun observeGamesCount(): LiveData<Int>
+
+    /** Список игр для выбора в форме партии. */
+    @Query("SELECT * FROM games ORDER BY name ASC")
+    suspend fun getAllGames(): List<Game>
+
     // ---- Список игр с агрегатами ---------------------------------------
 
     /**

@@ -12,21 +12,23 @@ import com.example.nastolki.models.MatchHistoryItem
 import com.example.nastolki.utils.DateUtils
 
 /** История партий на карточке игры: дата, участники и результат владельца. */
-class MatchHistoryAdapter :
-    ListAdapter<MatchHistoryItem, MatchHistoryAdapter.MatchViewHolder>(DIFF_CALLBACK) {
+class MatchHistoryAdapter(
+    private val onItemClick: (MatchHistoryItem) -> Unit
+) : ListAdapter<MatchHistoryItem, MatchHistoryAdapter.MatchViewHolder>(DIFF_CALLBACK) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MatchViewHolder {
         val binding = ItemMatchHistoryBinding.inflate(
             LayoutInflater.from(parent.context), parent, false
         )
-        return MatchViewHolder(binding)
+        return MatchViewHolder(binding, onItemClick)
     }
 
     override fun onBindViewHolder(holder: MatchViewHolder, position: Int) =
         holder.bind(getItem(position))
 
     class MatchViewHolder(
-        private val binding: ItemMatchHistoryBinding
+        private val binding: ItemMatchHistoryBinding,
+        private val onItemClick: (MatchHistoryItem) -> Unit
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(item: MatchHistoryItem) {
@@ -37,6 +39,7 @@ class MatchHistoryAdapter :
                 item.durationMinutes
             )
             binding.textPlayersSummary.text = item.playersSummary
+            binding.root.setOnClickListener { onItemClick(item) }
 
             // null — победитель не отмечен (кооперативная партия), бейдж скрыт.
             when (item.didCurrentUserWin) {

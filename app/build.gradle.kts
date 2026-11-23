@@ -68,5 +68,8 @@ dependencies {
     // Корутины: все обращения к базе выполняются вне главного потока
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 
+    // Диаграммы на экране статистики — неделя 10
+    implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
+
     testImplementation("junit:junit:4.13.2")
 }

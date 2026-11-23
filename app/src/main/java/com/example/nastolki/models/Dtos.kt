@@ -46,3 +46,70 @@ data class MatchHistoryItem(
     /** Например: «Ярослав (124), Аня (98), Миша (76)». */
     val playersSummary: String
 )
+
+/** Строка списка «Партии». */
+data class MatchListItem(
+    val matchId: Long,
+    val gameId: Long,
+    val gameName: String,
+    val dateMillis: Long,
+    val durationMinutes: Int,
+    val playersCount: Int,
+    /** null — победитель не отмечен (кооперативная партия или ничья). */
+    val winnerName: String?
+)
+
+/** Участник партии в том виде, в каком он лежит в базе. */
+data class MatchParticipantRow(
+    val playerId: Long,
+    val playerName: String,
+    val score: Int,
+    val isWinner: Boolean
+)
+
+/**
+ * Участник в форме партии. Очки хранятся строкой — это то, что ввёл
+ * пользователь; в число их превращает валидатор перед сохранением.
+ */
+data class MatchParticipantInput(
+    val playerId: Long,
+    val playerName: String,
+    val score: String = "",
+    val isWinner: Boolean = false
+)
+
+/** Личные результаты владельца приложения — данные круговой диаграммы. */
+data class PersonalResults(
+    val wins: Int,
+    val losses: Int,
+    /** Партии, в которых победитель не отмечен (кооператив или ничья). */
+    val withoutWinner: Int
+)
+
+/** Пара «подпись — число» для столбчатой диаграммы. */
+data class NameValue(
+    val label: String,
+    val value: Int
+)
+
+/** Всё, что показывает экран статистики. */
+data class StatsData(
+    val gamesCount: Int,
+    val matchesCount: Int,
+    val results: PersonalResults,
+    val averageDurationMinutes: Int,
+    val topGames: List<NameValue>
+) {
+    /** Процент побед считается от партий, где победитель был определён. */
+    val winRatePercent: Int
+        get() {
+            val decided = results.wins + results.losses
+            return if (decided == 0) 0 else (results.wins * 100) / decided
+        }
+
+    val favoriteGame: String?
+        get() = topGames.firstOrNull()?.label
+
+    val isEmpty: Boolean
+        get() = matchesCount == 0
+}

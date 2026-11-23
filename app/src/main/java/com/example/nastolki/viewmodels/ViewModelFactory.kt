@@ -25,6 +25,15 @@ class ViewModelFactory(
         modelClass.isAssignableFrom(GameDetailViewModel::class.java) ->
             GameDetailViewModel(repository, entityId) as T
 
+        modelClass.isAssignableFrom(MatchesViewModel::class.java) ->
+            MatchesViewModel(repository) as T
+
+        modelClass.isAssignableFrom(MatchEditViewModel::class.java) ->
+            MatchEditViewModel(repository, entityId) as T
+
+        modelClass.isAssignableFrom(StatsViewModel::class.java) ->
+            StatsViewModel(repository) as T
+
         else -> throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
     }
 }

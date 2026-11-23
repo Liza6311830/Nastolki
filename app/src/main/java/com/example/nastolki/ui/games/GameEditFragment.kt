@@ -140,6 +140,7 @@ class GameEditFragment : Fragment() {
         ValidationError.NOT_A_NUMBER -> R.string.error_not_a_number
         ValidationError.OUT_OF_RANGE -> R.string.error_out_of_range
         ValidationError.MIN_GREATER_THAN_MAX -> R.string.error_min_greater_than_max
+        ValidationError.TOO_FEW -> R.string.error_too_few_participants
     }
 
     private fun close() {

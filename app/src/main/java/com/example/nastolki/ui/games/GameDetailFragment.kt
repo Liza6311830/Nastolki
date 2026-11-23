@@ -13,6 +13,7 @@ import com.example.nastolki.NastolkiApp
 import com.example.nastolki.R
 import com.example.nastolki.adapters.MatchHistoryAdapter
 import com.example.nastolki.databinding.FragmentGameDetailBinding
+import com.example.nastolki.ui.matches.MatchEditFragment
 import com.example.nastolki.models.Game
 import com.example.nastolki.models.GameStats
 import com.example.nastolki.utils.CoverImageResolver
@@ -47,7 +48,7 @@ class GameDetailFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        historyAdapter = MatchHistoryAdapter()
+        historyAdapter = MatchHistoryAdapter { item -> openMatchEditor(item.matchId) }
         binding.recyclerMatchHistory.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerMatchHistory.adapter = historyAdapter
 
@@ -102,13 +103,23 @@ class GameDetailFragment : Fragment() {
             .show()
     }
 
+    /** Партия из истории открывается в той же форме, что и на вкладке «Партии». */
+    private fun openMatchEditor(matchId: Long) {
+        openScreen(MatchEditFragment.newInstance(matchId))
+    }
+
     private fun openEditor() {
+        openScreen(GameEditFragment.newInstance(gameId))
+    }
+
+    /** Переход внутри вкладки: с анимацией и с возвратом по кнопке «Назад». */
+    private fun openScreen(fragment: Fragment) {
         parentFragmentManager.beginTransaction()
             .setCustomAnimations(
                 R.anim.slide_in_right, R.anim.fade_out,
                 R.anim.fade_in, R.anim.slide_out_right
             )
-            .replace(R.id.fragmentContainer, GameEditFragment.newInstance(gameId))
+            .replace(R.id.fragmentContainer, fragment)
             .addToBackStack(null)
             .commit()
     }

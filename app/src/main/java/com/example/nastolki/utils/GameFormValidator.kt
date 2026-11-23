@@ -3,9 +3,6 @@ package com.example.nastolki.utils
 /** Поля формы игры — по ним экран понимает, какое поле подсветить. */
 enum class GameField { NAME, GENRE, DIFFICULTY, MIN_PLAYERS, MAX_PLAYERS, DURATION }
 
-/** Причина ошибки. Текст подбирает экран: валидатор не знает про ресурсы. */
-enum class ValidationError { REQUIRED, NOT_A_NUMBER, OUT_OF_RANGE, MIN_GREATER_THAN_MAX }
-
 /** Введённые пользователем значения — как есть, строками. */
 data class GameFormInput(
     val name: String,
