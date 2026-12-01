@@ -16,12 +16,14 @@ import com.example.nastolki.utils.CoverImageResolver
  * перерисовываются только изменившиеся карточки.
  */
 class GameListAdapter(
+    /** Формат результата: true — «60% побед», false — «3 из 5». Настройка пользователя. */
+    private val showWinRateAsPercent: Boolean,
     private val onItemClick: (GameListItem) -> Unit
 ) : ListAdapter<GameListItem, GameListAdapter.GameViewHolder>(DIFF_CALLBACK) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GameViewHolder {
         val binding = ItemGameBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-        return GameViewHolder(binding, onItemClick)
+        return GameViewHolder(binding, showWinRateAsPercent, onItemClick)
     }
 
     override fun onBindViewHolder(holder: GameViewHolder, position: Int) {
@@ -30,6 +32,7 @@ class GameListAdapter(
 
     class GameViewHolder(
         private val binding: ItemGameBinding,
+        private val showWinRateAsPercent: Boolean,
         private val onItemClick: (GameListItem) -> Unit
     ) : RecyclerView.ViewHolder(binding.root) {
 
@@ -41,8 +44,11 @@ class GameListAdapter(
                 resources.getString(R.string.players_range_format, item.minPlayers, item.maxPlayers)
             binding.textMatchesSummary.text =
                 resources.getQuantityString(R.plurals.matches_count, item.matchesCount, item.matchesCount)
-            binding.textWinRate.text =
+            binding.textWinRate.text = if (showWinRateAsPercent) {
                 resources.getString(R.string.win_rate_format, item.winRatePercent)
+            } else {
+                resources.getString(R.string.win_rate_fraction_format, item.winsCount, item.matchesCount)
+            }
             binding.imageCover.setImageResource(
                 CoverImageResolver.resolve(binding.root.context, item.imageResName)
             )

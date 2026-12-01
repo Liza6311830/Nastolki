@@ -26,7 +26,8 @@ class MatchesListFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val viewModel: MatchesViewModel by viewModels {
-        ViewModelFactory((requireActivity().application as NastolkiApp).repository)
+        val app = requireActivity().application as NastolkiApp
+        ViewModelFactory(app.repository, app.settings)
     }
 
     private lateinit var adapter: MatchListAdapter

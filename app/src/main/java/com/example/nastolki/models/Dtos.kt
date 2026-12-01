@@ -113,3 +113,29 @@ data class StatsData(
     val isEmpty: Boolean
         get() = matchesCount == 0
 }
+
+/**
+ * Одно участие в партии — исходные данные для расчёта рейтинга.
+ * Строки приходят из базы по возрастанию даты: рейтинг Эло считается
+ * последовательно, партия за партией.
+ */
+data class ParticipationRow(
+    val matchId: Long,
+    val playerId: Long,
+    val playerName: String,
+    val score: Int,
+    val isWinner: Boolean,
+    val dateMillis: Long
+)
+
+/** Строка таблицы рейтинга игроков. */
+data class PlayerRating(
+    val playerId: Long,
+    val name: String,
+    val rating: Int,
+    val matches: Int,
+    val wins: Int
+) {
+    val winRatePercent: Int
+        get() = if (matches == 0) 0 else (wins * 100) / matches
+}

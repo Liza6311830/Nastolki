@@ -33,7 +33,7 @@ class GameDetailFragment : Fragment() {
 
     private val viewModel: GameDetailViewModel by viewModels {
         val app = requireActivity().application as NastolkiApp
-        ViewModelFactory(app.repository, gameId)
+        ViewModelFactory(app.repository, app.settings, gameId)
     }
 
     private lateinit var historyAdapter: MatchHistoryAdapter

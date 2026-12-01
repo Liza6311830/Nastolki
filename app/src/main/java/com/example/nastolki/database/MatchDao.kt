@@ -12,6 +12,7 @@ import com.example.nastolki.models.MatchListItem
 import com.example.nastolki.models.MatchParticipantRow
 import com.example.nastolki.models.MatchPlayerCrossRef
 import com.example.nastolki.models.NameValue
+import com.example.nastolki.models.ParticipationRow
 import com.example.nastolki.models.PersonalResults
 
 @Dao
@@ -134,6 +135,26 @@ interface MatchDao {
     /** Средняя длительность партии; null, если партий ещё нет. */
     @Query("SELECT AVG(durationMinutes) FROM matches")
     suspend fun getAverageDuration(): Double?
+
+    /**
+     * Все участия по возрастанию даты — исходные данные рейтинга Эло.
+     * Рейтинг пересчитывается по всей истории, поэтому важен порядок.
+     */
+    @Query(
+        """
+        SELECT cr.matchId AS matchId, cr.playerId AS playerId, p.name AS playerName,
+               cr.score AS score, cr.isWinner AS isWinner, m.dateMillis AS dateMillis
+        FROM match_player_cross_ref cr
+        JOIN matches m ON m.id = cr.matchId
+        JOIN players p ON p.id = cr.playerId
+        ORDER BY m.dateMillis ASC, cr.matchId ASC
+        """
+    )
+    suspend fun getAllParticipations(): List<ParticipationRow>
+
+    /** Удаляет всю историю партий (действие на экране настроек). */
+    @Query("DELETE FROM matches")
+    suspend fun deleteAllMatches()
 
     /** Участники одной партии с именами — для формы редактирования. */
     @Query(

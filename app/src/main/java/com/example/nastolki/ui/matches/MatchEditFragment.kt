@@ -48,7 +48,7 @@ class MatchEditFragment : Fragment() {
 
     private val viewModel: MatchEditViewModel by viewModels {
         val app = requireActivity().application as NastolkiApp
-        ViewModelFactory(app.repository, matchId)
+        ViewModelFactory(app.repository, app.settings, matchId)
     }
 
     private val participantRows = mutableListOf<ItemParticipantInputBinding>()

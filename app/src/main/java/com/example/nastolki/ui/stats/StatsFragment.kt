@@ -8,8 +8,10 @@ import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.nastolki.NastolkiApp
 import com.example.nastolki.R
+import com.example.nastolki.adapters.RatingAdapter
 import com.example.nastolki.databinding.FragmentStatsBinding
 import com.example.nastolki.models.NameValue
 import com.example.nastolki.models.PersonalResults
@@ -35,7 +37,8 @@ class StatsFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val viewModel: StatsViewModel by viewModels {
-        ViewModelFactory((requireActivity().application as NastolkiApp).repository)
+        val app = requireActivity().application as NastolkiApp
+        ViewModelFactory(app.repository, app.settings)
     }
 
     override fun onCreateView(
@@ -45,9 +48,20 @@ class StatsFragment : Fragment() {
         return binding.root
     }
 
+    private lateinit var ratingAdapter: RatingAdapter
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        ratingAdapter = RatingAdapter()
+        binding.recyclerRating.layoutManager = LinearLayoutManager(requireContext())
+        binding.recyclerRating.adapter = ratingAdapter
+
         viewModel.stats.observe(viewLifecycleOwner) { stats -> render(stats) }
+        viewModel.ratings.observe(viewLifecycleOwner) { ratings ->
+            ratingAdapter.submitList(ratings)
+            binding.textRatingEmpty.visibility = if (ratings.isEmpty()) View.VISIBLE else View.GONE
+        }
     }
 
     private fun render(stats: StatsData) {

@@ -11,11 +11,18 @@ import androidx.lifecycle.viewModelScope
 import com.example.nastolki.models.CollectionSummary
 import com.example.nastolki.models.GameListItem
 import com.example.nastolki.repository.GameRepository
+import com.example.nastolki.settings.AppSettings
 import kotlinx.coroutines.launch
 
 /** Режимы сортировки списка игр. Значение — колонка для SQL-запроса. */
 enum class SortMode(val column: String) {
-    NAME("name"), RECENT("recent"), MATCHES("matches")
+    NAME("name"), RECENT("recent"), MATCHES("matches");
+
+    companion object {
+        /** Режим по колонке запроса — так сортировка хранится в настройках. */
+        fun fromColumn(column: String?): SortMode =
+            values().firstOrNull { it.column == column } ?: NAME
+    }
 }
 
 /**
@@ -35,9 +42,15 @@ data class FilterState(
 }
 
 /** Состояние экрана «Игры»: коллекция, сводка, поиск, фильтры и сортировка. */
-class GameListViewModel(private val repository: GameRepository) : ViewModel() {
+class GameListViewModel(
+    private val repository: GameRepository,
+    private val settings: AppSettings
+) : ViewModel() {
 
-    private val _filters = MutableLiveData(FilterState())
+    // Стартовая сортировка берётся из настроек приложения.
+    private val _filters = MutableLiveData(
+        FilterState(sort = SortMode.fromColumn(settings.defaultSortColumn))
+    )
     val filters: LiveData<FilterState> = _filters
 
     val games: LiveData<List<GameListItem>> = _filters.switchMap { state ->

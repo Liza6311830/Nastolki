@@ -34,7 +34,8 @@ class GamesListFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val viewModel: GameListViewModel by viewModels {
-        ViewModelFactory((requireActivity().application as NastolkiApp).repository)
+        val app = requireActivity().application as NastolkiApp
+        ViewModelFactory(app.repository, app.settings)
     }
 
     private lateinit var adapter: GameListAdapter
@@ -49,7 +50,8 @@ class GamesListFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        adapter = GameListAdapter { game -> openGameDetail(game) }
+        val app = requireActivity().application as NastolkiApp
+        adapter = GameListAdapter(app.settings.showWinRateAsPercent) { game -> openGameDetail(game) }
         binding.recyclerGames.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerGames.adapter = adapter
 

@@ -13,7 +13,9 @@ import com.example.nastolki.models.MatchListItem
 import com.example.nastolki.models.MatchParticipantRow
 import com.example.nastolki.models.MatchPlayerCrossRef
 import com.example.nastolki.models.Player
+import com.example.nastolki.models.PlayerRating
 import com.example.nastolki.models.StatsData
+import com.example.nastolki.utils.EloRating
 
 /**
  * Единая точка доступа к данным: ViewModel'и работают только с репозиторием и
@@ -163,6 +165,17 @@ class GameRepository(private val db: AppDatabase) {
         averageDurationMinutes = matchDao.getAverageDuration()?.toInt() ?: 0,
         topGames = matchDao.getMatchesPerGame(TOP_GAMES_LIMIT)
     )
+
+    /**
+     * Рейтинг игроков (изюминка проекта). В таблицу попадают только те, кто
+     * сыграл не меньше [minMatches] партий — порог задаётся в настройках.
+     */
+    suspend fun loadPlayerRatings(minMatches: Int): List<PlayerRating> =
+        EloRating.calculate(matchDao.getAllParticipations())
+            .filter { it.matches >= minMatches }
+
+    /** Удаляет всю историю партий; игры и игроки остаются. */
+    suspend fun clearMatchHistory() = matchDao.deleteAllMatches()
 
     companion object {
 

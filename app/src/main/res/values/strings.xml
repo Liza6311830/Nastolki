@@ -141,6 +141,33 @@
     <string name="empty_stats_title">Статистики пока нет</string>
     <string name="empty_stats_subtitle">Запишите первую партию — и здесь\nпоявятся диаграммы и показатели</string>
 
+    <!-- Рейтинг игроков (изюминка) -->
+    <string name="section_rating">Рейтинг игроков</string>
+    <string name="rating_hint">Рейтинг Эло: победа над сильным соперником даёт больше очков, чем над слабым</string>
+    <string name="rating_player_stats_format">%1$s · %2$d%% побед</string>
+    <string name="empty_rating">Пока никто не сыграл нужное число партий</string>
+
+    <!-- Экран «Настройки» (экран 5 из ТЗ) -->
+    <string name="screen_title_settings">Настройки</string>
+    <string name="setting_theme">Оформление</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="theme_light">Светлое</string>
+    <string name="theme_dark">Тёмное</string>
+    <string name="setting_default_sort">Сортировка коллекции по умолчанию</string>
+    <string name="setting_win_rate_format">Как показывать результаты</string>
+    <string name="win_rate_as_percent">Проценты</string>
+    <string name="win_rate_as_fraction">Побед из партий</string>
+    <string name="win_rate_fraction_format">%1$d из %2$d</string>
+    <string name="setting_min_matches">Минимум партий для попадания в рейтинг</string>
+    <string name="setting_danger_zone">Данные</string>
+    <string name="action_clear_history">Очистить историю партий</string>
+    <string name="confirm_clear_history_title">Очистить историю партий?</string>
+    <string name="confirm_clear_history_message">Все записанные партии будут удалены. Игры и игроки останутся.</string>
+    <string name="history_cleared">История партий очищена</string>
+    <string name="error_clear_history_failed">Не удалось очистить историю</string>
+    <string name="setting_about">О приложении</string>
+    <string name="about_text">«Настолки» — учёт результатов партий в настольные игры.</string>
+
     <!-- Жанры и сложность: значения совпадают с тем, что хранится в базе -->
     <string name="genre_strategy">Стратегия</string>
     <string name="genre_coop">Кооператив</string>
@@ -154,6 +181,4 @@
     <string name="difficulty_hard">Сложная</string>
     <string name="difficulty_expert">Эксперт</string>
 
-    <!-- Заглушка нереализованных вкладок -->
-    <string name="screen_in_development">Экран находится в разработке.\nПоявится в одном из следующих обновлений.</string>
 </resources>
